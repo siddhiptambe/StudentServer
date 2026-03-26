@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Student Registration</h1>
+
+<form id="form">
+    <input type="text" id="name" placeholder="Enter Name" required><br>
+    <input type="email" id="email" placeholder="Enter Email" required><br>
+    <input type="number" id="rollNo" placeholder="Enter Roll No"><br>
+    <input type="text" id="course" placeholder="Enter Course"><br>
+    <button type="submit">Register</button>
+</form>
+
+<p id="result"></p>
+
+<script>
+document.getElementById("form").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        rollNo: document.getElementById("rollNo").value,
+        course: document.getElementById("course").value
+    };
+
+    const res = await fetch("http://localhost:3000/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const text = await res.text();
+    document.getElementById("result").innerText = text;
+});
+</script>
+
+</body>
+</html>
